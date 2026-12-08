@@ -1,8 +1,9 @@
 :root {
-  --night: #170d1c; --plum: #2a1533; --wine: #6a2347; --violet: #b68cff; --amber: #ffc24a;
+  --night: #0c0a0f; --plum: #2a1533; --wine: #6a2347; --violet: #b68cff; --amber: #ffb547;
   --ink: #1d1322; --soft: #5d5066; --rule: #ddd3e3; --paper: #fdfbfe;
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--display); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -23,7 +24,7 @@ a { color: inherit; }
 
 .sheet { width: min(860px, 100% - 2rem); margin: 1.5rem auto 4rem; padding: clamp(1.5rem, 5vw, 3.5rem); background: var(--paper); border-radius: 10px; box-shadow: 0 40px 120px -30px rgba(182, 140, 255, .5); }
 .head { border-bottom: 3px solid var(--wine); padding-bottom: 1.1rem; }
-.head h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 3.6rem); letter-spacing: -.01em; line-height: 1; }
 .title { margin-top: .35rem; font-size: 1.15rem; font-weight: 500; color: var(--wine); }
 .reach { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; font-family: var(--mono); font-size: .78rem; color: var(--soft); }
 .reach a { text-decoration-color: var(--rule); text-underline-offset: 3px; }

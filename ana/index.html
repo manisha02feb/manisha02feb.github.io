@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analytics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a0f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' text-anchor='middle' fill='%23ffb547'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0c0a0f; --text: #f0e9e2; --dim: #a39aa8; --line: rgba(240,233,226,.1); --surface: rgba(255,255,255,.035); --amber: #ffb547; --green: #5ee39a; --red: #ff7a7a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1000px 600px at 80% -10%, rgba(167,139,255,.18), transparent 60%), var(--bg); color: var(--text); font-family: "Geist", Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  main { width: min(1000px, 100% - 2.5rem); margin: 0 auto; padding: 4rem 0 5rem; }
+  a { color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .back { color: var(--dim); text-decoration: none; font-size: .9rem; }
+  .back:hover { color: var(--amber); }
+  h1 { margin: 2.5rem 0 .5rem; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; }
+  h1 em { color: var(--amber); }
+  .lede { color: var(--dim); max-width: 36rem; margin: 0 0 2.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .card { padding: 1.4rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+  .card.wide { grid-column: span 2; }
+  .k { font-family: "Geist Mono", monospace; font-size: .76rem; color: var(--amber); margin: 0 0 .5rem; }
+  .n { font-family: "Instrument Serif", Georgia, serif; font-size: 3rem; line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
+  .s { color: var(--dim); font-size: .85rem; margin: .4rem 0 0; }
+  .btn { display: inline-flex; padding: .75rem 1.3rem; border-radius: 999px; background: var(--amber); color: var(--bg); font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .btn.line { background: none; color: var(--text); border: 1px solid rgba(240,233,226,.2); }
+  .row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+  .note { margin-top: 2.5rem; padding: 1.4rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--dim); font-size: .92rem; }
+  .note b { color: var(--text); }
+  .note ol { margin: .6rem 0 0; padding-left: 1.2rem; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; font-family: "Geist Mono", monospace; font-size: .8rem; color: var(--dim); }
+  .status i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--dim); }
+  .status.ok i { background: var(--green); }
+  .status.bad i { background: var(--red); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .card.wide { grid-column: span 2; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="/">← manisha02feb.github.io</a>
+    <p class="status" id="status"><i></i><span>Checking</span></p>
+  </div>
+
+  <h1>Site <em>analytics</em></h1>
+  <p class="lede">Visit counts for the portfolio. Full detail, including referrers, countries, browsers and screen sizes, lives in the GoatCounter dashboard behind your login.</p>
+
+  <div class="grid">
+    <div class="card wide"><p class="k">All pages, all time</p><p class="n" id="c-total">–</p><p class="s">Visits counted across the site</p></div>
+    <div class="card"><p class="k">Home</p><p class="n" id="c-home">–</p><p class="s">/</p></div>
+    <div class="card"><p class="k">Hire me</p><p class="n" id="c-hire">–</p><p class="s">/hire/</p></div>
+    <div class="card"><p class="k">Resume</p><p class="n" id="c-resume">–</p><p class="s">/resume/</p></div>
+    <div class="card wide"><p class="k">This browser</p><p class="n" id="c-me" style="font-size:1.6rem">–</p><p class="s">Turn off counting here so your own visits don't inflate the numbers</p></div>
+  </div>
+
+  <div class="row">
+    <a class="btn" href="https://manisha02feb.goatcounter.com" target="_blank" rel="noopener">Open full dashboard</a>
+    <button class="btn line" type="button" id="toggle-me">Stop counting my visits</button>
+  </div>
+
+  <div class="note" id="setup" hidden>
+    <b>Counts aren't available yet.</b> To switch them on:
+    <ol>
+      <li>Create a free account at goatcounter.com with the site code <b>manisha02feb</b>.</li>
+      <li>In its Settings, turn on <b>Allow adding visitor counts on your website</b> so this page can show totals.</li>
+      <li>Visits start counting from then; nothing before signup is recorded.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(() => {
+  const base = 'https://manisha02feb.goatcounter.com/counter/';
+  const get = (path) => fetch(base + encodeURIComponent(path) + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => j.count);
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  const status = document.getElementById('status');
+  const mark = (ok, text) => { status.className = 'status ' + (ok ? 'ok' : 'bad'); status.querySelector('span').textContent = text; };
+
+  Promise.allSettled([get('TOTAL'), get('/'), get('/hire/'), get('/resume/')]).then((res) => {
+    const ids = ['c-total', 'c-home', 'c-hire', 'c-resume'];
+    let any = false;
+    res.forEach((r, i) => { if (r.status === 'fulfilled') { any = true; set(ids[i], r.value); } else if (i > 0) set(ids[i], '0'); });
+    if (any) mark(true, 'Live from GoatCounter');
+    else { mark(false, 'Counter not reachable'); document.getElementById('setup').hidden = false; }
+  });
+
+  const meBtn = document.getElementById('toggle-me');
+  const render = () => {
+    const skip = localStorage.getItem('skipgc') === 't';
+    set('c-me', skip ? 'Not counted' : 'Counted');
+    meBtn.textContent = skip ? 'Count my visits again' : 'Stop counting my visits';
+  };
+  meBtn.addEventListener('click', () => {
+    if (localStorage.getItem('skipgc') === 't') localStorage.removeItem('skipgc');
+    else localStorage.setItem('skipgc', 't');
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
