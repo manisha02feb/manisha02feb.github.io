@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manisha Kumari, Software Engineer</title>
+<meta name="description" content="Manisha Kumari is a software engineer at Yamaha Motor Solutions India, building enterprise applications with Java, Spring Boot, Angular and PostgreSQL.">
+<meta property="og:title" content="Manisha Kumari, Software Engineer">
+<meta property="og:description" content="Enterprise applications in Java, Spring Boot and Angular, from first requirement to production support.">
+<meta property="og:image" content="https://manisha02feb.github.io/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#170d1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23170d1c'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='700' font-size='30' text-anchor='middle' fill='%23ffc24a'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<canvas id="bokeh" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#home" aria-label="Manisha Kumari, home">mk<span>.java</span></a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" href="resume/">Resume</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1 class="name" aria-label="Manisha Kumari">
+      <span class="line" aria-hidden="true" data-split>Manisha</span>
+      <span class="line" aria-hidden="true" data-split>Kumari</span>
+    </h1>
+    <p class="typed" aria-hidden="true"><span class="gt">&gt;</span> <span id="typed">Software engineer</span><i class="caret"></i></p>
+    <p class="lede">Software engineer at Yamaha Motor Solutions India. I build enterprise applications in Java, Spring Boot and Angular, and I stay with them after release, when the logs start talking.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:manishakumari02feb@gmail.com">Email Manisha</a>
+      <a class="btn" href="resume/">View resume</a>
+      <a class="btn" href="#projects">See the projects</a>
+    </div>
+    <p class="where">Greater Delhi Area, India</p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="portrait-wrap" id="tilt">
+    <figure class="portrait">
+      <picture>
+        <source srcset="assets/manisha.webp" type="image/webp">
+        <img src="assets/manisha.jpg" width="900" height="1200" alt="Manisha Kumari smiling, with a lit fountain behind her at night">
+      </picture>
+    </figure>
+      <span class="chip c1" aria-hidden="true"><i></i>Java</span>
+      <span class="chip c2" aria-hidden="true"><i></i>Spring Boot</span>
+      <span class="chip c3" aria-hidden="true"><i></i>Angular</span>
+      <span class="chip c4" aria-hidden="true"><i></i>PostgreSQL</span>
+      <span class="chip c5" aria-hidden="true"><i></i>AWS</span>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="console-title">ManishaApplication.java</span>
+        <button class="replay" id="replay" type="button">Restart</button>
+      </div>
+      <div class="console-body" id="log" role="log" aria-label="Startup log summarising Manisha's profile" tabindex="0"></div>
+      <form class="prompt" id="prompt" autocomplete="off">
+        <label for="cmd">manisha@ymsli:~$</label>
+        <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="type help" aria-describedby="cmd-hint">
+        <span id="cmd-hint" class="sr">Commands: help, about, work, stack, projects, background, contact, resume, clear</span>
+      </form>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Java</span><span>Spring Boot</span><span>Angular</span><span>TypeScript</span><span>PostgreSQL</span><span>REST APIs</span><span>JPA / Hibernate</span><span>AWS ECS</span><span>AWS ELB</span><span>MySQL</span><span>JavaScript</span><span>Bootstrap</span>
+  </div>
+</div>
+
+<section class="block" id="about" style="border-top:0">
+  <div class="block-head">
+    <h2>Me, written in the language I work in</h2>
+    <p>The short version, as a Spring bean.</p>
+  </div>
+  <div class="about-grid">
+    <div class="code-card">
+      <div class="console-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="console-title">Manisha.java</span>
+      </div>
+      <pre aria-label="A Java class describing Manisha: she works at Yamaha Motor Solutions India with Java, Spring Boot, Angular, PostgreSQL and AWS, and takes requirements through design, build, test, release and support."><code id="code"></code></pre>
+    </div>
+    <div class="about-text">
+      <p>I am a software engineer at Yamaha Motor Solutions India, where I use Java and Spring Boot to build enterprise applications. I hold a B.E. in Computer Science from CCET, Panjab University, and I am an Oracle Certified Associate, Java SE 8 Programmer.</p>
+      <div class="stats">
+        <div class="stat"><strong data-count="2" data-suffix="+">2+</strong><span>years building enterprise software</span></div>
+        <div class="stat"><strong data-count="3">3</strong><span>enterprise systems at Yamaha</span></div>
+        <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span>suppliers on the portal I built</span></div>
+        <div class="stat"><strong data-count="8.69" data-dec="2">8.69</strong><span>CGPA, B.E. Computer Science</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="block-head">
+    <h2>From first requirement to production support</h2>
+    <p>Since January 2024 I have owned the whole lifecycle of enterprise applications at Yamaha Motor Solutions India. Pick a stage to see what I do there.</p>
+  </div>
+
+  <div class="pipeline" id="pipeline">
+    <div class="track" aria-hidden="true"><span class="fill" id="fill"></span><span class="token" id="token"></span></div>
+    <ol class="stages" id="stages">
+      <li><button type="button" data-i="0"><b>1</b><span>Requirements</span></button></li>
+      <li><button type="button" data-i="1"><b>2</b><span>Design</span></button></li>
+      <li><button type="button" data-i="2"><b>3</b><span>Build</span></button></li>
+      <li><button type="button" data-i="3"><b>4</b><span>Test</span></button></li>
+      <li><button type="button" data-i="4"><b>5</b><span>Release</span></button></li>
+      <li><button type="button" data-i="5"><b>6</b><span>Support</span></button></li>
+    </ol>
+    <div class="stage-panel" id="panel" aria-live="polite">
+      <h3 id="panel-title"></h3>
+      <p id="panel-text"></p>
+      <ul id="panel-tags" class="tags"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="stack">
+  <div class="block-head">
+    <h2>The stack, in the order a request meets it</h2>
+    <p>Every system I work on follows the same path: an Angular client, a load balancer, a Spring Boot service on ECS, and PostgreSQL underneath.</p>
+  </div>
+
+  <ol class="flow">
+    <li class="node">
+      <h3>Browser</h3>
+      <p class="role">The client</p>
+      <ul><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML5 and CSS</li><li>Bootstrap</li></ul>
+    </li>
+    <li class="wire" aria-hidden="true"><i></i></li>
+    <li class="node">
+      <h3>AWS</h3>
+      <p class="role">Where it runs</p>
+      <ul><li>Elastic Load Balancing</li><li>Amazon ECS</li><li>Deployment</li><li>Production support</li></ul>
+    </li>
+    <li class="wire" aria-hidden="true"><i></i></li>
+    <li class="node main-node">
+      <h3>Service</h3>
+      <p class="role">The backend</p>
+      <ul><li>Java</li><li>Spring Boot</li><li>RESTful APIs</li><li>Servlets</li><li>Security and authorization</li></ul>
+    </li>
+    <li class="wire" aria-hidden="true"><i></i></li>
+    <li class="node">
+      <h3>Persistence</h3>
+      <p class="role">The data layer</p>
+      <ul><li>JPA and Hibernate</li><li>PostgreSQL</li><li>MySQL</li><li>SQL</li></ul>
+    </li>
+  </ol>
+
+  <dl class="also">
+    <div><dt>Tools</dt><dd>Visual Studio Code, GitHub, Postman</dd></div>
+    <div><dt>Practice</dt><dd>Agile delivery, object-oriented design, data structures and algorithms, debugging, performance optimization</dd></div>
+    <div><dt>Process</dt><dd>Configuration management, release documentation, audit and compliance</dd></div>
+  </dl>
+</section>
+
+<section class="block" id="projects">
+  <div class="block-head">
+    <h2>Three enterprise systems at Yamaha</h2>
+    <p>All three run on Spring Boot, Angular and PostgreSQL.</p>
+  </div>
+
+  <article class="project">
+    <header>
+      <h3>Supplier Connect Portal</h3>
+      <p class="when">2024</p>
+    </header>
+    <div class="project-body">
+      <p>A single portal for supplier collaboration. It replaced supplier information that used to live in scattered spreadsheets, and now handles registration, contact updates, communication, compliance tracking, documents and administrator-controlled content.</p>
+      <p>REST APIs and backend services automate the supplier workflows and reporting, so fewer steps need a person.</p>
+    </div>
+    <p class="figure"><strong data-count="500" data-suffix="+">500+</strong><span>suppliers supported</span></p>
+  </article>
+
+  <article class="project">
+    <header>
+      <h3>Human Resources Information System</h3>
+      <p class="when">2025 to 2026</p>
+    </header>
+    <div class="project-body">
+      <p>The company-wide HRIS that YMSLI employees use for employee services. I developed features for transportation, leave management and VRS, with validations, approval logic, data processing and role-based access written to match HR policy.</p>
+      <p>I supported HR operations from requirement clarification through release and production support.</p>
+    </div>
+    <p class="figure"><strong data-count="3">3</strong><span>HR workflows: transport, leave, VRS</span></p>
+  </article>
+
+  <article class="project">
+    <header>
+      <h3>ERBC Budgeting System</h3>
+      <p class="when">2024 to 2026</p>
+    </header>
+    <div class="project-body">
+      <p>Yamaha's enterprise budgeting platform. I contributed to budgeting workflows, validations and data management that support budget planning and financial processes.</p>
+      <p>I handled enhancements and issue resolution across the lifecycle: understanding the requirement, implementing, testing, supporting deployment and maintaining production.</p>
+    </div>
+    <p class="figure"><strong data-count="2" data-suffix=" yrs">2 yrs</strong><span>of enhancements and maintenance</span></p>
+  </article>
+</section>
+
+<section class="block" id="background">
+  <div class="block-head">
+    <h2>Where I studied and what I earned</h2>
+  </div>
+  <div class="two">
+    <div>
+      <h3 class="sub">Education</h3>
+      <ul class="rows">
+        <li>
+          <p class="row-main">B.E. in Computer Science and Engineering</p>
+          <p class="row-sub">Chandigarh College of Engineering and Technology, Panjab University</p>
+          <p class="row-meta">2020 to 2024, CGPA 8.69 out of 10</p>
+        </li>
+        <li>
+          <p class="row-main">Senior Secondary</p>
+          <p class="row-sub">Kendriya Vidyalaya Sector 47, Chandigarh</p>
+          <p class="row-meta">2018 to 2020, 95.4%</p>
+        </li>
+        <li>
+          <p class="row-main">High School</p>
+          <p class="row-sub">Kendriya Vidyalaya Sector 47, Chandigarh</p>
+          <p class="row-meta">2017 to 2018, 97%</p>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Certification and awards</h3>
+      <ul class="rows">
+        <li>
+          <p class="row-main">Oracle Certified Associate</p>
+          <p class="row-sub">Java SE 8 Programmer</p>
+        </li>
+        <li>
+          <p class="row-main">Smart India Hackathon finalist</p>
+          <p class="row-sub">Mangalore, 2022</p>
+        </li>
+        <li>
+          <p class="row-main">First place, Innovative Product Design</p>
+          <p class="row-sub">IPD 2022</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Write to me</h2>
+  <a class="mail" href="mailto:manishakumari02feb@gmail.com">manishakumari02feb<wbr>@gmail.com</a>
+  <ul class="links">
+    <li><a href="resume/">Resume</a></li>
+    <li><a href="https://www.linkedin.com/in/manisha02/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/manisha02feb" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Manisha Kumari, <span id="year">2026</span></p>
+  <p class="exit">Process finished with exit code 0</p>
+</footer>
+
+<script src="main.js" defer></script>
+<script src="fx.js" defer></script>
+</body>
+</html>

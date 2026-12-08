@@ -1,0 +1,4 @@
+*.pdf
+!assets/*.pdf
+photo_*.jpeg
+.DS_Store
