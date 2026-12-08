@@ -49,7 +49,7 @@
   </div>
 
   <h1>Site <em>analytics</em></h1>
-  <p class="lede">Visit counts for the portfolio. Full detail, including referrers, countries, browsers and screen sizes, lives in the GoatCounter dashboard behind your login.</p>
+  <p class="lede">Visit counts for the portfolio, refreshed each time you open this page (new visits can take a minute to appear). Full detail, including referrers, countries, browsers and screen sizes, lives in the GoatCounter dashboard behind your login.</p>
 
   <div class="grid">
     <div class="card wide"><p class="k">All pages, all time</p><p class="n" id="c-total">–</p><p class="s">Visits counted across the site</p></div>
@@ -77,7 +77,11 @@
 <script>
 (() => {
   const base = 'https://manisha02feb.goatcounter.com/counter/';
-  const get = (path) => fetch(base + encodeURIComponent(path) + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => j.count);
+  // The plain all-time counter is cached by GoatCounter for up to 4 hours.
+  // A start date before the site existed gives the same all-time number, and each
+  // distinct start date is computed fresh, so pick one at random per load.
+  const freshStart = () => { const d = new Date(Date.UTC(2025, 0, 1 + Math.floor(Math.random() * 365))); return d.toISOString().slice(0, 10); };
+  const get = (path) => fetch(base + encodeURIComponent(path) + '.json?start=' + freshStart()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => j.count);
   const set = (id, v) => { document.getElementById(id).textContent = v; };
   const status = document.getElementById('status');
   const mark = (ok, text) => { status.className = 'status ' + (ok ? 'ok' : 'bad'); status.querySelector('span').textContent = text; };
