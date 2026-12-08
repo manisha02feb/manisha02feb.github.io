@@ -51,7 +51,7 @@
   /* ---------- smooth scroll ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   ScrollTrigger.clearScrollMemory('manual');
-  const lenis = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.3 });
+  const lenis = new Lenis({ duration: .9, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.3 });
   window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -171,45 +171,9 @@
       .fromTo('.toast', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'back.out(1.8)' }, '+=.2')
       .to(['.toast', '.cal span'], { opacity: 0, duration: .45 }, '+=2.2');
 
-    /* ---- pinned sections (wide screens) ---- */
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 981px)', () => {
-      const track = $('#work-track');
-      if (track) {
-        const dist = () => track.scrollWidth - innerWidth;
-        const horiz = gsap.to(track, {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: { trigger: '#work-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1, onUpdate: (self) => gsap.set('#work-progress', { scaleX: self.progress }) },
-        });
-        $$('.proj').forEach((p) => gsap.from(p, { y: 60, rotate: 2.5, opacity: .3, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: horiz, start: 'left 100%', end: 'left 55%', scrub: true } }));
-      }
-      const steps = $$('.step');
-      if (!steps.length) return;
-      const idx = $$('#process-index li'), ring = $('#ring'), ringN = $('#ring-n');
-      const C = 2 * Math.PI * 92;
-      let cur = 0;
-      gsap.set(steps, { autoAlpha: 0 });
-      gsap.set(steps[0], { autoAlpha: 1 });
-      idx[0].classList.add('on');
-      const show = (i) => {
-        if (i === cur) return;
-        const d = i > cur ? 1 : -1;
-        gsap.to(steps[cur], { autoAlpha: 0, y: -30 * d, duration: .35, ease: 'power2.in', overwrite: true });
-        gsap.fromTo(steps[i], { autoAlpha: 0, y: 36 * d }, { autoAlpha: 1, y: 0, duration: .7, delay: .12, ease: 'expo.out', overwrite: true });
-        gsap.fromTo(ringN, { yPercent: 35 * d, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .55, ease: 'expo.out' });
-        ringN.textContent = i + 1;
-        idx.forEach((li, j) => { li.classList.toggle('on', j === i); li.classList.toggle('done', j < i); });
-        cur = i;
-      };
-      ScrollTrigger.create({
-        trigger: '#process-pin', start: 'top top', end: () => '+=' + innerHeight * 2.6, pin: true, scrub: true,
-        onUpdate: (self) => { ring.style.strokeDashoffset = C * (1 - self.progress); show(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * .999))); },
-      });
-      return () => { gsap.set(steps, { clearProps: 'all' }); idx.forEach((li) => li.classList.remove('on', 'done')); };
-    });
-    mm.add('(max-width: 980px)', () => {
-      $$('.proj, .step').forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
-    });
+    /* ---- work + process: plain reveals, no pinning, scroll never stops ---- */
+    $$('.proj').forEach((el, i) => gsap.from(el, { y: 60, opacity: 0, duration: 1.1, delay: (i % 3) * .08, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+    if ($('.steps')) gsap.from('.step', { y: 50, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
     /* ---- lists and cards ---- */
     $$('.stack-list, .edu-list').forEach((col) => gsap.from($$('.row, .col-title', col), { y: 26, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: col, start: 'top 85%' } }));
